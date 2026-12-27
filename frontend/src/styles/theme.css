@@ -1,0 +1,212 @@
+/* Thème : allure sobre, claire et bleue, inspirée du template PlainAdmin (licence MIT).
+   Aucun code ni image du template n'est copié ; aucune police ni ressource externe n'est chargée. */
+:root {
+  --sd-primary: #365cf5;
+  --sd-primary-dark: #2a49c4;
+  --sd-dark: #1a2142;
+  --sd-gray: #5d657b;
+  --sd-sidebar-text: #9aa4ca;
+  --sd-bg: #f1f5f9;
+  --sidebar-width: 250px;
+
+  --bs-primary: #365cf5;
+  --bs-primary-rgb: 54, 92, 245;
+  --bs-link-color: #365cf5;
+  --bs-link-color-rgb: 54, 92, 245;
+  --bs-link-hover-color: #2a49c4;
+  --bs-body-color: #1a2142;
+  --bs-body-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+  background: var(--sd-bg);
+  color: var(--sd-dark);
+}
+
+.btn-primary {
+  --bs-btn-bg: #365cf5;
+  --bs-btn-border-color: #365cf5;
+  --bs-btn-hover-bg: #2a49c4;
+  --bs-btn-hover-border-color: #2a49c4;
+  --bs-btn-active-bg: #2a49c4;
+  --bs-btn-active-border-color: #2a49c4;
+  --bs-btn-disabled-bg: #365cf5;
+  --bs-btn-disabled-border-color: #365cf5;
+}
+.btn-outline-primary {
+  --bs-btn-color: #365cf5;
+  --bs-btn-border-color: #365cf5;
+  --bs-btn-hover-bg: #365cf5;
+  --bs-btn-hover-border-color: #365cf5;
+  --bs-btn-active-bg: #365cf5;
+  --bs-btn-active-border-color: #365cf5;
+}
+.text-primary {
+  color: #365cf5 !important;
+}
+
+.card {
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(26, 33, 66, 0.06);
+}
+.form-control,
+.form-select {
+  background-color: #f6f7f9;
+  border-color: #e5e8ef;
+  border-radius: 8px;
+}
+.form-control:focus,
+.form-select:focus {
+  background-color: #fff;
+  border-color: var(--sd-primary);
+  box-shadow: 0 0 0 0.2rem rgba(54, 92, 245, 0.15);
+}
+
+/* Mise en page : menu latéral + zone de contenu */
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--sidebar-width);
+  background: #fff;
+  border-right: 1px solid #eef0f6;
+  padding: 1.25rem 1rem;
+  overflow-y: auto;
+  z-index: 1040;
+  transition: transform 0.2s ease;
+}
+.sidebar .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--sd-dark);
+  padding: 0 0.5rem 1.25rem;
+}
+.sidebar .brand i {
+  color: var(--sd-primary);
+}
+.sidebar-section {
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: #b3bad6;
+  padding: 1rem 0.75rem 0.25rem;
+}
+.sidebar .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--sd-sidebar-text);
+  font-weight: 500;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+}
+.sidebar .nav-link:hover {
+  color: var(--sd-dark);
+  background: #f5f7ff;
+}
+.sidebar .nav-link.active {
+  color: var(--sd-primary);
+  background: #eef2ff;
+}
+.contenu {
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+}
+.topbar {
+  background: #fff;
+  border-bottom: 1px solid #eef0f6;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+.voile {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 33, 66, 0.4);
+  z-index: 1035;
+}
+@media (max-width: 991.98px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+  .sidebar.ouvert {
+    transform: none;
+    box-shadow: 0 0 30px rgba(26, 33, 66, 0.2);
+  }
+  .contenu {
+    margin-left: 0;
+  }
+}
+
+.page-titre {
+  font-weight: 700;
+}
+.table > :not(caption) > * > * {
+  padding: 0.9rem 0.75rem;
+}
+.table thead th {
+  color: var(--sd-gray);
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-bottom: 1px solid #e3e8f4;
+}
+
+/* Badges de statut */
+.badge-statut {
+  font-weight: 600;
+  font-size: 0.75rem;
+  padding: 0.45em 0.8em;
+  border-radius: 999px;
+}
+.statut-EN_ATTENTE { background: #fff3c4; color: #7a5f00; }
+.statut-AFFECTEE   { background: #d8f3ff; color: #00698f; }
+.statut-EN_COURS   { background: #e3e9ff; color: #2a49c4; }
+.statut-RESOLUE    { background: #d9f4e4; color: #1b7a44; }
+.statut-REJETEE    { background: #fde2e2; color: #a30000; }
+
+/* Chronologie de l'historique */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.25rem;
+  border-left: 2px solid #e3e8f4;
+}
+.timeline-item {
+  position: relative;
+  padding: 0 0 1.25rem 1rem;
+}
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -1.72rem;
+  top: 0.3rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--sd-primary);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px #cfd8f9;
+}
+
+/* Pages de connexion et d'inscription */
+.page-auth {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.carte-auth {
+  width: 100%;
+  max-width: 440px;
+}
+.description-texte {
+  white-space: pre-wrap;
+  word-break: break-word;
+}

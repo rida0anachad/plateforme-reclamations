@@ -1,0 +1,29 @@
+{
+  "properties": [
+    {
+      "name": "jwt.secret",
+      "type": "java.lang.String",
+      "description": "Clé secrète pour signer les tokens JWT."
+    },
+    {
+      "name": "jwt.expiration-ms",
+      "type": "java.lang.Long",
+      "description": "Durée de validité du token JWT en millisecondes."
+    },
+    {
+      "name": "app.admin.nom",
+      "type": "java.lang.String",
+      "description": "Nom du compte administrateur par défaut."
+    },
+    {
+      "name": "app.admin.email",
+      "type": "java.lang.String",
+      "description": "Email du compte administrateur par défaut."
+    },
+    {
+      "name": "app.admin.password",
+      "type": "java.lang.String",
+      "description": "Mot de passe du compte administrateur par défaut."
+    }
+  ]
+}
